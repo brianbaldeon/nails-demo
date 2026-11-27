@@ -1,10 +1,17 @@
+import { useCallback, useState } from "react";
 import { CalendarDays, CreditCard, GraduationCap } from "lucide-react";
 import { motion } from "framer-motion";
 import { Reveal, SectionTitle, WhatsAppIcon } from "../components/ui";
+import EnrollModal, { isDemoPayLink, type EnrollCourse } from "../components/EnrollModal";
 import { courses, img, waLink } from "../data/site";
 
 export default function CoursesPage() {
+  const [enrolling, setEnrolling] = useState<EnrollCourse | null>(null);
+  const close = useCallback(() => setEnrolling(null), []);
+
   return (
+    <>
+    <EnrollModal course={enrolling} onClose={close} />
     <section className="py-16 md:py-24">
       <div className="container-x">
         <SectionTitle eyebrow="Academia Rosé" title="Cursos de" accent="manicuría" />
@@ -33,9 +40,15 @@ export default function CoursesPage() {
                     <span className="font-serif text-2xl">{c.price}</span>
                   </div>
                   <div className="mt-7 flex flex-wrap gap-3">
-                    <a href={c.payLink} target="_blank" rel="noopener" className="btn-primary">
-                      <CreditCard className="size-4" /> Inscribirme con Mercado Pago
-                    </a>
+                    {isDemoPayLink(c.payLink) ? (
+                      <button onClick={() => setEnrolling(c)} className="btn-primary">
+                        <CreditCard className="size-4" /> Inscribirme con Mercado Pago
+                      </button>
+                    ) : (
+                      <a href={c.payLink} target="_blank" rel="noopener" className="btn-primary">
+                        <CreditCard className="size-4" /> Inscribirme con Mercado Pago
+                      </a>
+                    )}
                     <a href={waLink(`Hola! Quiero info del curso "${c.name}"`)} target="_blank" rel="noopener" className="btn-ghost">
                       <WhatsAppIcon className="size-4" /> Consultar
                     </a>
@@ -47,5 +60,6 @@ export default function CoursesPage() {
         </div>
       </div>
     </section>
+    </>
   );
 }

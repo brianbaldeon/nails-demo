@@ -5,7 +5,8 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { FadeIn, SectionHeading } from "./fade-in";
-import { courses, waLink } from "@/lib/site";
+import { EnrollDialog } from "./enroll-dialog";
+import { courses, isDemoPayLink, waLink } from "@/lib/site";
 
 export function Courses() {
   return (
@@ -63,11 +64,15 @@ export function Courses() {
                       Hasta 3 cuotas sin interés con Mercado Pago
                     </p>
                     <div className="mt-6 flex flex-wrap gap-3">
-                      <Button asChild size="lg" className="rounded-full px-6">
-                        <a href={c.payLink} target="_blank" rel="noopener">
-                          <CreditCard /> Inscribirme
-                        </a>
-                      </Button>
+                      {isDemoPayLink(c.payLink) ? (
+                        <EnrollDialog course={c} />
+                      ) : (
+                        <Button asChild size="lg" className="rounded-full px-6">
+                          <a href={c.payLink} target="_blank" rel="noopener">
+                            <CreditCard /> Inscribirme
+                          </a>
+                        </Button>
+                      )}
                       <Button
                         asChild
                         size="lg"

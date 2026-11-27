@@ -22,6 +22,10 @@ export const waLink = (text: string = site.whatsappText) =>
   `https://wa.me/${site.whatsapp}?text=${encodeURIComponent(text)}`;
 export const igLink = `https://instagram.com/${site.instagram}`;
 
+// Mientras el link de pago sea de ejemplo, "Inscribirme" abre una inscripción de
+// demostración. Con un link real de Mercado Pago, el botón va directo al pago.
+export const isDemoPayLink = (url: string) => !url || url.includes("ejemplo");
+
 export const nav = [
   { href: "#servicios", label: "Servicios" },
   { href: "#galeria", label: "Galería" },

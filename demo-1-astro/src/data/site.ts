@@ -27,6 +27,10 @@ export const waLink = (text: string = site.whatsappText) =>
 
 export const igLink = `https://instagram.com/${site.instagram}`;
 
+// Mientras el link de pago sea de ejemplo, el botón "Inscribirme" abre una inscripción
+// de demostración. Con un link real de Mercado Pago, el botón va directo al pago.
+export const isDemoPayLink = (url: string) => !url || url.includes("ejemplo");
+
 export const services = [
   { icon: "lucide:sparkles", name: "Semipermanente", desc: "Esmaltado en gel con cuidado de cutículas y forma prolija. Dura de 2 a 3 semanas.", price: "$18.000" },
   { icon: "lucide:layers", name: "Soft gel / Kapping", desc: "Refuerzo sobre la uña natural para que crezca fuerte. Ideal si se te quiebran.", price: "$24.000" },
