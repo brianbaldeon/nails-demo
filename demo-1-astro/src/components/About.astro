@@ -1,0 +1,35 @@
+---
+import { Image } from "astro:assets";
+import studio from "../assets/img/studio.webp";
+import { site } from "../data/site";
+---
+
+<section id="estudio" class="relative bg-sand py-24 md:py-32">
+  <div class="container-x grid items-center gap-12 md:grid-cols-2 md:gap-20">
+    <div>
+      <p class="eyebrow">Sobre mí</p>
+      <h2 class="mt-3 text-3xl font-medium sm:text-4xl">El estudio</h2>
+      <div class="mt-6 space-y-4 text-[15px] leading-relaxed text-muted">
+        <p>
+          {site.name} es un estudio privado en Palermo. Empezó haciéndole las uñas a amigas los fines de
+          semana y se convirtió en una obsesión por crear sets hermosos y personalizados.
+        </p>
+        <p>
+          Me especializo en semipermanente, soft gel y nail art pintado a mano. Ya sea que busques algo
+          clásico y limpio o audaz y creativo, lo diseñamos juntas.
+        </p>
+        <p>
+          Es un espacio tranquilo donde estamos solo vos y yo. Sin apuros, sin ruido: buena música, un
+          café rico y uñas divinas.
+        </p>
+      </div>
+    </div>
+    <Image
+      src={studio}
+      alt="Mesa de trabajo del estudio con lámpara y esmaltes"
+      class="aspect-[5/6] w-full max-w-md justify-self-center rounded-3xl object-cover shadow-xl md:justify-self-end"
+      widths={[400, 700, 1000]}
+      sizes="(min-width: 768px) 28rem, 100vw"
+    />
+  </div>
+</section>

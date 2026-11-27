@@ -1,0 +1,95 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+@theme inline {
+  --font-sans: var(--font-poppins);
+  --font-serif: var(--font-playfair);
+
+  /* Paleta "Atelier Noir": espresso + champagne + nude */
+  --color-espresso: #1f1714;
+  --color-espresso-soft: #2c221e;
+  --color-champagne: #cfa96e;
+  --color-champagne-light: #e8d3ad;
+  --color-nude: #ead6cc;
+  --color-cream: #f8f2eb;
+
+  /* tokens de shadcn */
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+}
+
+:root {
+  --radius: 0.875rem;
+  --background: #f8f2eb;
+  --foreground: #231a16;
+  --card: #fffaf5;
+  --card-foreground: #231a16;
+  --popover: #fffaf5;
+  --popover-foreground: #231a16;
+  --primary: #1f1714;
+  --primary-foreground: #f8f2eb;
+  --secondary: #efe3d6;
+  --secondary-foreground: #231a16;
+  --muted: #efe6dc;
+  --muted-foreground: #76655b;
+  --accent: #cfa96e;
+  --accent-foreground: #1f1714;
+  --destructive: oklch(0.577 0.245 27.325);
+  --border: #e4d6c7;
+  --input: #e4d6c7;
+  --ring: #cfa96e;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-background font-sans text-foreground antialiased;
+  }
+  h1,
+  h2,
+  h3 {
+    @apply font-serif;
+  }
+}
+
+@utility container-x {
+  @apply mx-auto w-full max-w-6xl px-4 sm:px-6 lg:px-8;
+}
+@utility eyebrow {
+  @apply text-xs font-medium tracking-[0.3em] text-champagne uppercase;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}

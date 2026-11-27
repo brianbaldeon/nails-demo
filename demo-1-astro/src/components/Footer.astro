@@ -1,0 +1,19 @@
+---
+import { Icon } from "astro-icon/components";
+import { site, waLink, igLink } from "../data/site";
+---
+
+<footer class="bg-espresso text-white/80">
+  <div class="container-x flex flex-col items-center justify-between gap-6 py-10 sm:flex-row">
+    <p class="text-xs font-semibold tracking-[0.3em] text-white uppercase">{site.name}</p>
+    <div class="flex gap-3">
+      <a href={igLink} target="_blank" rel="noopener" aria-label="Instagram" class="grid size-10 place-items-center rounded-full border border-white/20 transition hover:bg-white hover:text-espresso">
+        <Icon name="simple-icons:instagram" class="size-4" />
+      </a>
+      <a href={waLink()} target="_blank" rel="noopener" aria-label="WhatsApp" class="grid size-10 place-items-center rounded-full border border-white/20 transition hover:bg-white hover:text-espresso">
+        <Icon name="simple-icons:whatsapp" class="size-4" />
+      </a>
+    </div>
+    <p class="text-xs text-white/50">© {new Date().getFullYear()} {site.name}</p>
+  </div>
+</footer>

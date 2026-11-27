@@ -1,0 +1,47 @@
+---
+import { Image } from "astro:assets";
+import { Icon } from "astro-icon/components";
+import c1 from "../assets/img/course-1.webp";
+import c2 from "../assets/img/course-2.webp";
+import c3 from "../assets/img/course-3.webp";
+import { courses, waLink } from "../data/site";
+
+const imgs = [c1, c2, c3];
+---
+
+<section id="cursos" class="bg-sand py-24 md:py-32">
+  <div class="container-x">
+    <div class="text-center">
+      <p class="eyebrow">Aprendé conmigo</p>
+      <h2 class="mt-3 text-3xl font-medium sm:text-4xl">Cursos</h2>
+      <p class="mx-auto mt-4 max-w-lg text-[15px] text-muted">
+        Clases presenciales en grupos de hasta 4 personas. Reservá tu lugar pagando con Mercado Pago.
+      </p>
+    </div>
+    <div class="mt-14 grid gap-6 md:grid-cols-3">
+      {
+        courses.map((c, i) => (
+          <article class="card flex flex-col overflow-hidden p-0">
+            <Image src={imgs[i]} alt={c.name} class="aspect-[3/2] w-full object-cover" widths={[400, 800]} sizes="(min-width: 768px) 33vw, 100vw" />
+            <div class="flex flex-1 flex-col p-7">
+              <p class="flex items-center gap-2 text-xs text-cocoa">
+                <Icon name="lucide:clock" class="size-3.5" /> {c.duration}
+              </p>
+              <h3 class="mt-3 text-xl font-medium">{c.name}</h3>
+              <p class="mt-3 flex-1 text-sm leading-relaxed text-muted">{c.desc}</p>
+              <p class="mt-5 font-serif text-2xl">{c.price}</p>
+              <div class="mt-5 flex flex-col gap-2">
+                <a href={c.payLink} target="_blank" rel="noopener" class="btn-primary">
+                  <Icon name="lucide:credit-card" class="size-4" /> Inscribirme
+                </a>
+                <a href={waLink(`Hola! Quiero info del ${c.name}`)} target="_blank" rel="noopener" class="btn-outline">
+                  Consultar
+                </a>
+              </div>
+            </div>
+          </article>
+        ))
+      }
+    </div>
+  </div>
+</section>
